@@ -1,0 +1,17 @@
+__pycache__/
+.ipynb_checkpoints/
+.venv/
+.env
+
+*.nc
+*.zip
+*.joblib
+
+hypstar_spectra*.csv
+neeldumised_master.csv
+GLORIA_Rrs*.csv
+GLORIA_meta_and_lab*.csv
+GLORIA_qc_flags*.csv
+
+hypstar_transfer_first_steps/
+fewshot_resnet_results/

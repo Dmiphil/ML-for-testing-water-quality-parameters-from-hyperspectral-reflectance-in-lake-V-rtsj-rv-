@@ -1,0 +1,39 @@
+{
+  "scope": "source_validation_for_epoch_selection_not_an_independent_final_test",
+  "n_source_total": 463,
+  "source_water_body_groups": 95,
+  "n_source_fitting": 370,
+  "n_source_validation": 93,
+  "fitting_groups": 77,
+  "validation_groups": 18,
+  "selected_epochs": 103,
+  "source_validation_metrics_mg_m3": {
+    "n": 93,
+    "RMSE": 380.50349429211445,
+    "MAE": 96.22941206534836,
+    "bias_pred_minus_lab": -87.33900808943119,
+    "R2": 0.003200831248591385
+  },
+  "config": {
+    "seed": 42,
+    "width": 32,
+    "blocks": 2,
+    "expansion": 1.5,
+    "dropout": 0.1,
+    "learning_rate": 0.001,
+    "weight_decay": 0.001,
+    "batch_size": 32,
+    "max_epochs": 400,
+    "patience": 40,
+    "min_delta": 1e-05,
+    "heldout_fold": 1
+  },
+  "source_candidates_sha256": "b1e80d1051e304d18c78b5ea4ab320da8651e2ee081ab961ff49448028862292",
+  "versions": {
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "pandas": "2.2.3",
+    "sklearn": "1.8.0",
+    "torch": "2.15.0+cpu"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "source_pretraining_executed": true,
+  "GLORIA_candidates": 463,
+  "GLORIA_water_body_groups": 95,
+  "source_fit_observations": 370,
+  "source_validation_observations": 93,
+  "selected_epochs": 103,
+  "notebook_source_cells_executed": 3,
+  "all_notebook_code_cells_compile": true,
+  "safeguard_and_synthetic_smoke_tests_passed": 9,
+  "real_HYPSTAR_adaptation_executed": false,
+  "reason": "Reviewed local 11-event audit not supplied in this workspace",
+  "2025_ResNet_accuracy_claimed": false,
+  "2026_targets_read": false,
+  "plots_visually_checked": [
+    "GLORIA_pretraining_diagnostics.png"
+  ],
+  "synthetic_test_outputs_location": "TemporaryDirectory removed after test; not packaged as science results",
+  "path_locator_checks_passed": [
+    "nested ZIP extraction",
+    "working directory at project root",
+    "explicit project override",
+    "nearby GLORIA folder",
+    "ambiguous project rejection"
+  ],
+  "neural_model_and_source_data_unchanged": true
+}

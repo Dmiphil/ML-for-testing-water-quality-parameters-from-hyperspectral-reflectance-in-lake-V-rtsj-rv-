@@ -1,0 +1,8 @@
+# Use the environment that already loads your RF; its sklearn version must match
+# the sklearn_version stored inside your own RF joblib bundle.
+numpy
+pandas
+scikit-learn
+matplotlib
+joblib
+torch>=2.6
