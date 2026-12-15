@@ -63,11 +63,11 @@ Libraries: `pandas`, `numpy`, `scikit-learn`, `xgboost`, `tensorflow`, `matplotl
  
 **Independent lab test set (15 days):**
  
-| Target | Best model | RMSE | % of median | R² | Baseline RMSE |
-|---|---|---|---|---|---|
-| Chl-a | RF, pooled | 3.68 | 10% | 0.90 | 11.96 |
-| TSM | NN, HYPSTAR only | 3.23 | 16% | 0.87 | 9.71 |
-| CDOM | NN, transfer | 1.05 | 27% | 0.12 | 1.30 |
+| Target | Best model | Days | RMSE | % of median | R² | Baseline RMSE (training mean) |
+|---|---|---|---|---|---|---|
+| Chl-a | RF, pooled | 15 | 3.68 | 10% | 0.90 | 11.96 |
+| TSM | NN, HYPSTAR only | 14 | 3.23 | 16% | 0.87 | 9.71 |
+| CDOM | NN, transfer | 15 | 1.05 | 27% | 0.12 | 1.30 |
  
 - Chl-a and TSM are predicted well against lab measurements.
 - CDOM is consistently underpredicted, likely because of a mismatch between the HYPSTAR-derived training values and the lab measurements (and the assumed wavelength conversion).
