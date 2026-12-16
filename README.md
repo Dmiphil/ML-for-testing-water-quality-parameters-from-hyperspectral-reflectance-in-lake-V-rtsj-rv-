@@ -1,5 +1,5 @@
 # Hyperspectral remote sensing for lake water quality prediction
-Models that predict **chlorophyll-a (Chl-a)**, **total suspended matter (TSM)** and **coloured dissolved organic matter (CDOM)** in Lake Võrtsjärv, Estonia, from hyperspectral remote-sensing reflectance (Rrs (sr⁻¹)). Transferring retrieval models between optically complex lakes can be challenging, and local calibration may improve performance.. Here we learn the relationship from data, combining local HYPSTAR measurements with the global GLORIA dataset.
+Models that predict **chlorophyll-a (Chl-a)**, **total suspended matter (TSM)** and **coloured dissolved organic matter (CDOM)** in Lake Võrtsjärv, Estonia, from hyperspectral remote-sensing reflectance (Rrs (sr⁻¹)). Transferring retrieval models between optically complex lakes can be challenging, and local calibration may improve performance. Here we learn the relationship from data, combining local HYPSTAR measurements with the global GLORIA dataset.
 ## Data
 | Source | Files | Rows used |
 |---|---|---|
