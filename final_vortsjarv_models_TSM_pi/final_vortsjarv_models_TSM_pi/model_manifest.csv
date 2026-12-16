@@ -1,0 +1,7 @@
+Target,Model,File,GLORIA_training,HYPSTAR_available
+Chla_mg_m3,Transfer NN v3,final_vortsjarv_models_TSM_pi/Chla_mg_m3_Transfer_NN_v3.keras,2699,434
+Chla_mg_m3,RF combined,final_vortsjarv_models_TSM_pi/Chla_mg_m3_RF_combined.joblib,2699,434
+TSM_mg_L,HYPSTAR NN v1,final_vortsjarv_models_TSM_pi/TSM_mg_L_HYPSTAR_NN_v1.keras,0,434
+TSM_mg_L,Transfer NN v3,final_vortsjarv_models_TSM_pi/TSM_mg_L_Transfer_NN_v3.keras,2871,434
+CDOM_420_m1,Transfer NN v3,final_vortsjarv_models_TSM_pi/CDOM_420_m1_Transfer_NN_v3.keras,2561,434
+CDOM_420_m1,RF HYPSTAR only,final_vortsjarv_models_TSM_pi/CDOM_420_m1_RF_HYPSTAR_only.joblib,0,434
