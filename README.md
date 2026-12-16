@@ -32,7 +32,7 @@ Libraries: `pandas`, `numpy`, `scikit-learn`, `xgboost`, `tensorflow`, `matplotl
   - Keep April–October only (ice-free season).
   - Divide reflectance by π to convert it to Rrs.
   - **TSM correction:** the HYPSTAR-derived TSM targets had been computed with an extra π factor (`6.586 + 2728.601 · π · ρw(843)`), which made them ~2.4× higher than the lab values. We removed it with `TSM = 6.586 + (TSM_orig − 6.586) / π`.
-  - Distinguish remote-sensing reflectance, Rrs (sr⁻¹) [ρw = ℼ * Rrs(λ)], from water-leaving reflectance, rho_w (dimensionless), [Rrs(λ) = ρw(λ) / ℼ].
+  - Distinguish remote-sensing reflectance, Rrs (sr⁻¹) [Rrs(λ) = ρw(λ) / ℼ], from water-leaving reflectance, rho_w (dimensionless) [ρw = ℼ * Rrs(λ)].
     
 - **GLORIA:**
   - Remove Võrtsjärv.
