@@ -1,12 +1,12 @@
 # Hyperspectral remote sensing for lake water quality prediction
-Models that predict **chlorophyll-a (Chl-a)**, **total suspended matter (TSM)** and **coloured dissolved organic matter (CDOM)** in Lake Võrtsjärv, Estonia, from hyperspectral remote-sensing reflectance (Rrs). Retrieval algorithms for optically complex inland waters have to be calibrated separately for each lake. Here we learn the relationship from data, combining local HYPSTAR measurements with the global GLORIA dataset.
+Models that predict **chlorophyll-a (Chl-a)**, **total suspended matter (TSM)** and **coloured dissolved organic matter (CDOM)** in Lake Võrtsjärv, Estonia, from hyperspectral remote-sensing reflectance (Rrs (sr⁻¹)). Transferring retrieval models between optically complex lakes can be challenging, and local calibration may improve performance.. Here we learn the relationship from data, combining local HYPSTAR measurements with the global GLORIA dataset.
 ## Data
 | Source | Files | Rows used |
 |---|---|---|
 | HYPSTAR radiometer on Võrtsjärv, 2023–2025 | `hypstar_spectra_23_25.csv`, `HYPSTAR_to_waterqualityparams_2023_2025.csv` | 450 days (Apr–Oct) |
 | GLORIA global dataset ([Lehmann et al., 2023](https://doi.org/10.1038/s41597-023-01973-y)) | `GLORIA_Rrs.csv`, `GLORIA_meta_and_lab.csv`, `GLORIA_qc_flags.csv` | 4,509 (Võrtsjärv excluded) |
 | Lab measurements, station V10 | `neeldumised_master.csv` | 15 days (independent test set) |
-| Optical water type reference spectra | `OWT classification/mudel_Ramses_koh.txt` | – |
+| Optical water type reference spectra ([Uudeberg et al., 2020](https://doi.org/10.3390/rs12060931)) | `OWT classification/mudel_Ramses_koh.txt` | – |
 
 The HYPSTAR training targets are derived from the spectra by an existing algorithm, not measured in a lab. The lab measurements are used only for the final test. Data files are not included in the repository, at the request of the data owner.
 
@@ -14,11 +14,12 @@ The HYPSTAR training targets are derived from the spectra by an existing algorit
 | Notebook | Purpose |
 |---|---|
 | `Model_training_neural_networks.ipynb` | **Main notebook**: neural networks, transfer learning, OWT experiments, final training and test-set evaluation |
-| `GLORIA_cleaning_&_training.ipynb` | GLORIA exploration, missing wavelengths, comparison of QC-flag filtering variants |
+| `GLORIA cleaning & training.ipynb` | GLORIA exploration, missing wavelengths, comparison of QC-flag filtering variants |
 | `hypstar_cleaning.ipynb` | Wavelength range choice, early cleaning |
 | `Model_training_HYPSTAR.ipynb` | First HYPSTAR-only RF/XGBoost experiments (superseded) |
 | `Model_training_HYPSTAR_and_GLORIA.ipynb` | Shared preprocessing pipeline, grouped CV, baselines, RF, XGBoost, RF tuning |
 | `Model_training_XGBoost.ipynb` | XGBoost vs RF, HYPSTAR-only vs pooled training |
+| `HYPSTAR_fewshot_ResNet_AllOWT.ipynb` | Gloria pretrained Resnet with 8 local lab samples, 5 validation samples, chl-a prediction
  
 Libraries: `pandas`, `numpy`, `scikit-learn`, `xgboost`, `tensorflow`, `matplotlib`, `seaborn`, `joblib`. The notebooks were written for Google Colab; skip the Drive mount cell when running locally.
 
@@ -31,6 +32,8 @@ Libraries: `pandas`, `numpy`, `scikit-learn`, `xgboost`, `tensorflow`, `matplotl
   - Keep April–October only (ice-free season).
   - Divide reflectance by π to convert it to Rrs.
   - **TSM correction:** the HYPSTAR-derived TSM targets had been computed with an extra π factor (`6.586 + 2728.601 · π · ρw(843)`), which made them ~2.4× higher than the lab values. We removed it with `TSM = 6.586 + (TSM_orig − 6.586) / π`.
+  - Distinguish remote-sensing reflectance, Rrs (sr⁻¹) [ρw = ℼ * Rrs(λ)], from water-leaving reflectance, rho_w (dimensionless), [Rrs(λ) = ρw(λ) / ℼ].
+    
 - **GLORIA:**
   - Remove Võrtsjärv.
   - Drop incomplete spectra and QC-flagged rows.
@@ -78,7 +81,8 @@ Final models and test predictions are saved to `final_vortsjarv_models_TSM_pi/`.
  
 ## Limitations
  
-- The training targets are algorithm-derived. The TSM π correction is a hypothesis supported only by the lab comparison.
+- The HYPSTAR training targets are algorithm-derived, Gloria targets come from measurements.
+- An extra π multiplication in the HYPSTAR TSM-target calculation was identified and corrected before rerunning training.
 - The test set is small (15 days).
 - Neural-network results come from a single seed and may vary between runs.
   
