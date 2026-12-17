@@ -19,7 +19,7 @@ The HYPSTAR training targets are derived from the spectra by an existing algorit
 | `Model_training_HYPSTAR.ipynb` | First HYPSTAR-only RF/XGBoost experiments (superseded) |
 | `Model_training_HYPSTAR_and_GLORIA.ipynb` | Shared preprocessing pipeline, grouped CV, baselines, RF, XGBoost, RF tuning |
 | `Model_training_XGBoost.ipynb` | XGBoost vs RF, HYPSTAR-only vs pooled training |
-| `HYPSTAR_fewshot_ResNet_AllOWT.ipynb` | Gloria pretrained Resnet with 8 local lab samples, 5 validation samples, chl-a prediction
+| `HYPSTAR_fewshot_ResNet_AllOWT.ipynb` | Gloria pretrained Resnet with 8 local lab samples, 5 validation samples, chl-a prediction ([Zhao et al., 2026](https://doi.org/10.1016/j.jag.2026.105294))
  
 Libraries: `pandas`, `numpy`, `scikit-learn`, `xgboost`, `tensorflow`, `matplotlib`, `seaborn`, `joblib`. The notebooks were written for Google Colab; skip the Drive mount cell when running locally.
 
